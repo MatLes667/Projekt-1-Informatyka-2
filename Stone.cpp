@@ -1,10 +1,10 @@
 #include "Stone.h"
 
 const std::array<sf::Color, 4> Stone::m_colorLUT = {
-    sf::Color::Transparent, // L = 0
-    sf::Color::Red,         // L = 1
-    sf::Color::Yellow,      // L = 2
-    sf::Color::Blue         // L = 3
+    sf::Color::Transparent, 
+    sf::Color::Red,        
+    sf::Color::Yellow,      
+    sf::Color::Blue        
 };
 
 Stone::Stone(sf::Vector2f startPos, sf::Vector2f rozmiar, int L)
