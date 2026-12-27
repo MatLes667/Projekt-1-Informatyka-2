@@ -22,7 +22,6 @@ private:
 
 public:
     GameState() = default;
-
     void capture(const Paletka& paddle, const Pilka& ball, const std::vector<Stone>& stones);
     bool saveToFile(const std::string& filename) const;
     bool loadFromFile(const std::string& filename);
