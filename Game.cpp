@@ -21,7 +21,6 @@ void Game::resetGame()
 
     for (int y = 0; y < ILOSC_WIERSZY; ++y)
     {
-        // Wiersze 0-1: 3 HP (niebieskie), 2-3: 2 HP (żółte), 4-6: 1 HP (czerwone)
         int L = (y <= 1) ? 3 : ((y <= 3) ? 2 : 1);
 
         for (int x = 0; x < ILOSC_KOLUMN; ++x)
@@ -66,7 +65,6 @@ void Game::update(sf::Time dt)
         return;
     }
 
-    // Sterowanie paletką (poza klasą Paletka)
     if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Left) ||
         sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A))
     {
@@ -97,12 +95,11 @@ void Game::update(sf::Time dt)
             {
                 it = m_bloki.erase(it);
             }
-            break; // Jedna kolizja z blokiem na klatkę zapobiega podwójnemu odwróceniu prędkości
+            break;
         }
         ++it;
     }
 
-    // Okresowe logi debugujące w konsoli (co ~1 s przy 60 FPS)
     if (++m_licznikKlatek >= 60)
     {
         m_licznikKlatek = 0;
