@@ -7,8 +7,8 @@ Menu::Menu(float width, float height)
         return;
     }
 
-    sf::Text t(font); // w SFML 3 obiekt Text wymaga podania font w konstruktorze
-
+    sf::Text t(font); 
+    
     t.setFillColor(sf::Color::Cyan);
     t.setStyle(sf::Text::Bold);
     t.setString("Nowa gra");
