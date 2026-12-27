@@ -15,7 +15,7 @@ enum class AppState
 
 void showGameOverWindow()
 {
-    constexpr float uiScale = 1.5f; // <-- 1.0f = 500x400, 1.5f = 750x600, 1.8f = 900x720
+    constexpr float uiScale = 1.5f;
 
     const unsigned int winW = static_cast<unsigned int>(500.f * uiScale);
     const unsigned int winH = static_cast<unsigned int>(400.f * uiScale);
@@ -27,7 +27,6 @@ void showGameOverWindow()
     );
     gameOverWindow.setFramerateLimit(60);
 
-    // Wczytanie czcionki (w SFML 3 jest to openFromFile)
     sf::Font font;
     std::optional<sf::Text> titleText;
 
@@ -56,7 +55,6 @@ void showGameOverWindow()
         const sf::Vector2u texSize = imgTexture.getSize();
         if (texSize.x > 0 && texSize.y > 0)
         {
-            // Skalowanie "contain": proporcjonalnie dopasowane do powiększonego okna
             const float maxW = 420.f * uiScale;
             const float maxH = 240.f * uiScale;
             const float scaleX = maxW / static_cast<float>(texSize.x);
@@ -76,7 +74,6 @@ void showGameOverWindow()
         std::cout << "Blad: nie udalo sie wczytac pliku holownia.png!" << std::endl;
     }
 
-    // Pętla zdarzeń i rysowania (zamykanie tylko przyciskiem X)
     while (gameOverWindow.isOpen())
     {
         while (const std::optional event = gameOverWindow.pollEvent())
@@ -107,11 +104,10 @@ int main()
     sf::RenderWindow window(sf::VideoMode({800, 600}), "Arkanoid");
     window.setFramerateLimit(60);
 
-    // Wczytanie tła (bgTexture musi być zadeklarowane przed bgSprite)
     sf::Texture bgTexture;
     std::optional<sf::Sprite> bgSprite;
 
-    if (bgTexture.loadFromFile("skrzypas.png")) // <-- podmień na nazwę swojego pliku
+    if (bgTexture.loadFromFile("skrzypas.png"))
     {
         bgTexture.setSmooth(true);
         bgSprite.emplace(bgTexture);
@@ -121,7 +117,6 @@ int main()
 
         if (texSize.x > 0 && texSize.y > 0)
         {
-            // Skalowanie "cover": wypełnia całe okno 800x600 bez zniekształcenia zdjęcia
             const float scaleX = static_cast<float>(winSize.x) / static_cast<float>(texSize.x);
             const float scaleY = static_cast<float>(winSize.y) / static_cast<float>(texSize.y);
             const float scale = std::max(scaleX, scaleY);
@@ -133,7 +128,6 @@ int main()
             });
         }
 
-        // Lekkie przyciemnienie (alpha 0..255), żeby napisy i piłka były czytelne
         bgSprite->setColor(sf::Color(255, 255, 255, 140));
     }
     else
@@ -150,7 +144,6 @@ int main()
     {
         sf::Time dt = deltaClock.restart();
 
-        // 1. Obsługa zdarzeń
         while (const std::optional event = window.pollEvent())
         {
             if (event->is<sf::Event::Closed>())
@@ -174,12 +167,12 @@ int main()
                     else if (keyPressed->scancode == sf::Keyboard::Scancode::Enter)
                     {
                         int selected = menu.getSelectedItem();
-                        if (selected == 0) // Nowa gra
+                        if (selected == 0)
                         {
                             game.resetGame();
                             currentState = AppState::Playing;
                         }
-                        else if (selected == 1) // Wczytaj grę
+                        else if (selected == 1)
                         {
                             if (game.loadGame("zapis.txt"))
                             {
@@ -191,11 +184,11 @@ int main()
                                 std::cout << "Blad: nie znaleziono pliku zapis.txt!" << std::endl;
                             }
                         }
-                        else if (selected == 2) // Ostatnie wyniki
+                        else if (selected == 2)
                         {
                             currentState = AppState::Scores;
                         }
-                        else if (selected == 3) // Wyjście
+                        else if (selected == 3)
                         {
                             currentState = AppState::Exiting;
                         }
@@ -238,7 +231,6 @@ int main()
             break;
         }
 
-        // 2. Aktualizacja logiki
         if (currentState == AppState::Playing)
         {
             game.update(dt);
@@ -256,7 +248,6 @@ int main()
             continue;
         }
 
-        // 3. Rysowanie
         window.clear();
 
         if (bgSprite.has_value())
