@@ -49,7 +49,7 @@ bool Pilka::collideWalls(float width, float height)
     }
     else if (y + radius >= height)
     {
-        return true; // Spadek poniżej dolnej krawędzi = przegrana
+        return true; 
     }
 
     if (odbicie)
@@ -76,7 +76,6 @@ bool Pilka::collidePaddle(const Paletka& p)
         vy = -std::abs(vy);
         y = palTop - radius;
 
-        // Zmiana kąta odbicia zależnie od miejsca trafienia w paletkę
         const float roznica = (x - p.getX()) / (p.getSzerokosc() / 2.f);
         vx = std::clamp(roznica, -1.f, 1.f) * 280.f;
         if (std::abs(vx) < 50.f)
